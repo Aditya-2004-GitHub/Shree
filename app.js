@@ -1,60 +1,158 @@
 (() => {
   // =========================================================================
-  // EDIT YOUR RELATIONSHIP QUESTIONS & 3 OPTIONS HERE
-  // Set `correctIndex` to 0, 1, or 2 to match the right option!
+  // EDIT YOUR LOVE & SUSPENSE QUESTIONS HERE (9 Questions Total)
+  // Set `correctIndex` to 0, 1, or 2 (or "any" to accept all 3 options)
   // =========================================================================
   const GATE_STEPS = [
     {
       type: "suspense",
-      badge: "A Little Secret ♥",
+      badge: "Just For You ♥",
       title: "Wait... before you look inside",
       subtitle:
-        "Someone spent quiet hours turning your favorite memories into something special. Only one person knows the answers to unlock this.",
+        "Someone spent quiet hours turning something special into pure love. Answer a few little questions from your heart first.",
       buttonText: "Begin ♥",
     },
     {
       type: "mcq",
-      badge: "Memory 1 of 2 ♥",
-      title: "When did we first meet?",
-      subtitle:
-        "The day two paths crossed and everything quietly changed forever.",
+      badge: "Question 1 of 9 ♥",
+      title: "How much do you love me?",
+      subtitle: "Be completely honest... my heart is listening.",
       options: [
-        "14 February 2024",
-        "21 March 2024",
-        "09 January 2024",
+        "Just a little bit",
+        "To the moon and back",
+        "More than words can ever say ♥",
       ],
-      correctIndex: 0, // <-- 0 = 1st option, 1 = 2nd option, 2 = 3rd option
-      buttonText: "Check Our Date ♥",
+      correctIndex: 2,
+      buttonText: "Next ♥",
       romanticErrors: [
-        "Close, my love... my heart still remembers that day differently. Think back to our very first hello ♡",
-        "Not quite that one, jaan — close your eyes and picture the first time we met. Try again ♥",
+        "Only that much? Come on, I know your heart holds way more than that ♡",
+        "Closer... but there's an even sweeter answer waiting for me ♥",
       ],
     },
     {
       type: "mcq",
-      badge: "Memory 2 of 2 ♥",
-      title: "Which day became our special date?",
-      subtitle:
-        "One more heartbeat to verify... the day that belongs only to us.",
+      badge: "Question 2 of 9 ♥",
+      title: "What happens when my name pops up on your phone?",
+      subtitle: "Tell me the truth...",
       options: [
-        "12 April 2024",
-        "20 May 2024",
-        "03 June 2024",
+        "I ignore it for an hour",
+        "I smile instantly without noticing ♥",
+        "I pretend I didn't see it",
       ],
-      correctIndex: 1, // <-- 0 = 1st option, 1 = 2nd option, 2 = 3rd option
-      buttonText: "Unlock Surprise ♥",
+      correctIndex: 1,
+      buttonText: "Next ♥",
       romanticErrors: [
-        "Almost there, sweetheart... that date is written in my favorite chapter of us. Try again ♡",
-        "Hmm, my heart is waiting for the real date — take a breath and remember our favorite day ♥",
+        "Hey! Don't lie to me like that, I know that little smile you hide ♡",
       ],
     },
     {
-      type: "unlock",
-      badge: "Unlocked ♥",
-      title: "You remembered every heartbeat",
-      subtitle:
-        "Every single pixel ahead is made of love—just for you.",
-      buttonText: "See What's Inside ♥",
+      type: "mcq",
+      badge: "Question 3 of 9 ♥",
+      title: "Who is your favorite person in the whole world?",
+      subtitle: "Think carefully... only one right answer here.",
+      options: [
+        "You, obviously ♥",
+        "My bed",
+        "Coffee / Chai",
+      ],
+      correctIndex: 0,
+      buttonText: "Next ♥",
+      romanticErrors: [
+        "Excuse me?! Competing with a bed or a cup of chai? Try again, jaan ♡",
+      ],
+    },
+    {
+      type: "mcq",
+      badge: "Question 4 of 9 ♥",
+      title: "How many hugs do you owe me next time we meet?",
+      subtitle: "Careful, I'm keeping count.",
+      options: [
+        "Just one quick hug",
+        "Unlimited hugs until I say stop ♥",
+        "Maybe two",
+      ],
+      correctIndex: 1,
+      buttonText: "Next ♥",
+      romanticErrors: [
+        "Not enough! My arms won't let go that easily, pick again ♥",
+      ],
+    },
+    {
+      type: "mcq",
+      badge: "Question 5 of 9 ♥",
+      title: "If I'm having a rough day, what's your superpower?",
+      subtitle: "You do it effortlessly every single time.",
+      options: [
+        "Making me laugh & feel safe ♥",
+        "Disappearing",
+        "Sending a dry 'ok'",
+      ],
+      correctIndex: 0,
+      buttonText: "Next ♥",
+      romanticErrors: [
+        "Haha, you could never be that cold to me — pick the real you ♡",
+      ],
+    },
+    {
+      type: "mcq",
+      badge: "Question 6 of 9 ♥",
+      title: "Do you know how special you are to me?",
+      subtitle: "More than you probably realize.",
+      options: [
+        "A tiny bit",
+        "Yes, and I love you even more ♥",
+        "Not sure",
+      ],
+      correctIndex: 1,
+      buttonText: "Next ♥",
+      romanticErrors: [
+        "Then let me remind you: you mean everything to me. Pick the sweetest one ♥",
+      ],
+    },
+    {
+      type: "mcq",
+      badge: "Question 7 of 9 ♥",
+      title: "Are you ready to see what I made for you?",
+      subtitle: "We're getting really close now...",
+      options: [
+        "Not yet...",
+        "Yes, I'm so excited! ♥",
+        "Maybe later",
+      ],
+      correctIndex: 1,
+      buttonText: "Almost There ♥",
+      romanticErrors: [
+        "No waiting allowed! Tell me you're excited and let's go ♥",
+      ],
+    },
+    {
+      type: "mcq",
+      badge: "Question 8 of 9 ♥",
+      title: "Wait... are you REALLY ready?",
+      subtitle: "Take a deep breath... no looking away!",
+      options: [
+        "100% ready, my heart is racing ♥",
+        "Hold on, give me a second",
+        "I'm scared haha",
+      ],
+      correctIndex: 0,
+      buttonText: "One More ♥",
+      romanticErrors: [
+        "Don't be shy — promise it'll make you smile. Pick the brave one ♡",
+      ],
+    },
+    {
+      type: "mcq",
+      badge: "Question 9 of 9 ♥",
+      title: "Final check — eyes on the screen & smile ready?",
+      subtitle: "Every single pixel ahead was made with love for you.",
+      options: [
+        "Yes! Unlock my surprise ♥",
+        "Always ready for you ♥",
+        "Show me right now ♥",
+      ],
+      correctIndex: "any",
+      buttonText: "Unlock Surprise ♥",
     },
   ];
 
@@ -75,11 +173,12 @@
   const SCATTER_SECONDS = 0.35;  // Quick dissolve between frames
 
   const ANIMATION_STYLES = [
-    "bottom-rise",   // Frame 1: particles rise from bottom & lock top-to-bottom
-    "swirl",         // Frame 2: classic vortex swirl
-    "center-bloom",  // Frame 3: expands from center outward
-    "top-rain",      // Frame 4: falls like stardust & settles bottom-to-top
-    "diagonal-wave", // Frame 5: sweeps in as a diagonal wave
+    "bottom-stack",  // Frame 1: particles shoot up one-by-one from bottom & stick top-to-bottom
+    "bottom-rise",   // Frame 2: particles rise together & lock top-to-bottom
+    "swirl",         // Frame 3: classic vortex swirl
+    "center-bloom",  // Frame 4: expands from center outward
+    "top-rain",      // Frame 5: falls like stardust & settles bottom-to-top
+    "diagonal-wave", // Frame 6: sweeps in as a diagonal wave
   ];
 
   // DOM Elements
@@ -228,9 +327,16 @@
       return;
     }
 
-    if (selectedOptionIdx === step.correctIndex) {
-      gateStepIdx += 1;
-      renderGateStep();
+    const isCorrect =
+      step.correctIndex === "any" || selectedOptionIdx === step.correctIndex;
+
+    if (isCorrect) {
+      if (gateStepIdx + 1 >= GATE_STEPS.length) {
+        unlockExperience();
+      } else {
+        gateStepIdx += 1;
+        renderGateStep();
+      }
     } else {
       const msgs = step.romanticErrors || [
         "That doesn't look like our memory, sweetheart — try another option ♡",
@@ -461,6 +567,7 @@
     const maxDist = Math.hypot(box.w / 2, box.h / 2) || 1;
 
     const list = [];
+    const totalCells = Math.max(1, rows * cols);
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const norm = Math.max(0, Math.min(1, (grays[r * cols + c] - lo) / (hi - lo)));
@@ -472,9 +579,16 @@
         let sx = Math.random() * vw;
         let sy = Math.random() * vh;
         let delay = Math.random() * 0.25;
+        let duration = null;
         let swirl = 0;
 
-        if (style === "bottom-rise") {
+        if (style === "bottom-stack") {
+          const seq = (r * cols + c) / totalCells;
+          sx = tx + (Math.random() - 0.5) * 30;
+          sy = vh + 24;
+          delay = seq * (CONVERGE_SECONDS * 0.72); // Launches one by one, top-row first
+          duration = CONVERGE_SECONDS * 0.28;        // Fast upward shoot & stick
+        } else if (style === "bottom-rise") {
           sx = tx + (Math.random() - 0.5) * 90;
           sy = vh + 30 + Math.random() * 140;
           delay = (ty / Math.max(1, vh)) * 0.55; // Locks top-to-bottom
@@ -495,7 +609,7 @@
           swirl = (Math.random() * 2 - 1) * 1.15;
         }
 
-        list.push({ sx, sy, tx, ty, ch, delay, swirl });
+        list.push({ sx, sy, tx, ty, ch, delay, duration, swirl });
       }
     }
     return list;
@@ -578,7 +692,7 @@
 
         for (let i = 0; i < particles.length; i++) {
           const pt = particles[i];
-          const denom = Math.max(0.1, CONVERGE_SECONDS - pt.delay);
+          const denom = pt.duration || Math.max(0.1, CONVERGE_SECONDS - pt.delay);
           const localT = Math.max(0, Math.min(1, (elapsed - pt.delay) / denom));
           const eased = easeOutCubic(localT);
           const rem = 1 - eased;
