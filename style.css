@@ -1,0 +1,428 @@
+:root {
+  --bg-deep: #12050d;
+  --bg-glow: #2a0a1e;
+  --pink-soft: #ffd6e0;
+  --pink-mid: #ff8fab;
+  --pink-bright: #ff4d6d;
+  --pink-border: rgba(255, 143, 171, 0.28);
+  --card-bg: rgba(34, 10, 24, 0.84);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, var(--bg-glow) 0%, var(--bg-deep) 75%);
+  color: var(--pink-soft);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================
+   Romantic Gate Overlay
+   ========================== */
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: radial-gradient(circle at 50% 30%, rgba(58, 13, 39, 0.94), rgba(16, 4, 11, 0.98));
+  overflow-y: auto;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.gate-overlay.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(255, 143, 171, 0.25);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-110dvh) scale(1.25) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+.gate-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 24px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--pink-border);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 45px rgba(255, 77, 109, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-align: center;
+  margin: auto;
+  animation: cardIn 0.55s ease-out;
+}
+
+.gate-card.is-shaking {
+  animation: softShake 0.42s ease;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes softShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.gate-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 77, 109, 0.16);
+  border: 1px solid rgba(255, 143, 171, 0.35);
+  color: var(--pink-mid);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.gate-progress {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.gate-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 179, 198, 0.22);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.gate-dot.is-active {
+  width: 22px;
+  background: var(--pink-bright);
+}
+
+.gate-dot.is-done {
+  background: var(--pink-mid);
+}
+
+.gate-title {
+  font-size: clamp(20px, 4.5vw, 25px);
+  line-height: 1.28;
+  font-weight: 700;
+  color: #fff0f4;
+  margin-bottom: 10px;
+}
+
+.gate-subtitle {
+  font-size: clamp(13.5px, 3.2vw, 15px);
+  line-height: 1.55;
+  color: rgba(255, 214, 224, 0.84);
+  margin-bottom: 20px;
+}
+
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gate-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gate-options[hidden] {
+  display: none;
+}
+
+.gate-option {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 143, 171, 0.3);
+  background: rgba(18, 5, 13, 0.68);
+  color: #ffe5ec;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.gate-option:hover {
+  border-color: rgba(255, 143, 171, 0.65);
+  background: rgba(255, 77, 109, 0.14);
+}
+
+.gate-option:active {
+  transform: scale(0.985);
+}
+
+.gate-option.is-selected {
+  border-color: var(--pink-bright);
+  background: rgba(255, 77, 109, 0.24);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 77, 109, 0.25);
+}
+
+.gate-option-heart {
+  color: var(--pink-mid);
+  font-size: 15px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gate-option.is-selected .gate-option-heart {
+  color: var(--pink-bright);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.gate-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 77, 109, 0.14);
+  border: 1px solid rgba(255, 117, 143, 0.4);
+  text-align: left;
+}
+
+.gate-error[hidden] {
+  display: none;
+}
+
+.gate-error-icon {
+  color: var(--pink-bright);
+  font-size: 16px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.gate-error-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #ffd6e0;
+}
+
+.gate-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(255, 77, 109, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.gate-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 30px rgba(255, 77, 109, 0.48);
+}
+
+.gate-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================
+   Playback HUD
+   ========================== */
+.hud {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(34, 10, 24, 0.78);
+  border: 1px solid var(--pink-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0.94;
+  transition: opacity 0.35s ease;
+  z-index: 10;
+  max-width: calc(100vw - 24px);
+}
+
+.hud[hidden] {
+  display: none;
+}
+
+.hud.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slide-indicator {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--pink-soft);
+  white-space: nowrap;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud button {
+  background: rgba(255, 143, 171, 0.14);
+  color: #fff0f4;
+  border: 1px solid rgba(255, 143, 171, 0.3);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.hud button:hover {
+  background: rgba(255, 77, 109, 0.32);
+}
+
+.hud button:active {
+  transform: scale(0.95);
+}
+
+/* ==========================
+   Mobile Portrait & Landscape
+   ========================== */
+@media (max-width: 600px) {
+  .gate-card {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+  .gate-option {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .hud {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .slide-indicator {
+    font-size: 11px;
+  }
+  .hud button {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .gate-card {
+    padding: 16px 18px;
+    max-width: 500px;
+  }
+  .gate-badge {
+    margin-bottom: 6px;
+  }
+  .gate-progress {
+    margin-bottom: 8px;
+  }
+  .gate-subtitle {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .gate-options {
+    gap: 7px;
+  }
+  .gate-option {
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+  }
+  .gate-btn {
+    min-height: 40px;
+    padding: 10px 18px;
+  }
+}

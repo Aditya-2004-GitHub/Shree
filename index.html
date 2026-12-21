@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Just For You ♥ — Our Moments</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage" id="stage">
+    <canvas id="ascii-canvas"></canvas>
+
+    <!-- Romantic Suspense & 3-Option Relationship Gate -->
+    <section class="gate-overlay" id="gate-overlay" aria-live="polite">
+      <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+
+      <div class="gate-card" id="gate-card">
+        <div class="gate-badge" id="gate-badge">A Little Secret ♥</div>
+        <div class="gate-progress" id="gate-progress"></div>
+
+        <h1 class="gate-title" id="gate-title">Wait... before you look inside</h1>
+        <p class="gate-subtitle" id="gate-subtitle">
+          Someone spent quiet hours turning your favorite memories into something special.
+          Only one person knows the answers to unlock this.
+        </p>
+
+        <form class="gate-form" id="gate-form" novalidate>
+          <div class="gate-options" id="gate-options" hidden></div>
+
+          <div class="gate-error" id="gate-error" hidden>
+            <span class="gate-error-icon">♡</span>
+            <p class="gate-error-text" id="gate-error-text"></p>
+          </div>
+
+          <button class="gate-btn" id="gate-btn" type="submit">
+            Begin ♥
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Playback HUD (shown after unlock) -->
+    <div class="hud is-hidden" id="hud" hidden>
+      <span class="slide-indicator" id="slide-indicator">Frame 1 / 1</span>
+      <div class="hud-actions">
+        <button id="btn-prev" type="button" aria-label="Previous frame">&#9664;</button>
+        <button id="btn-replay" type="button" aria-label="Replay animation">Replay ♥</button>
+        <button id="btn-next" type="button" aria-label="Next frame">&#9654;</button>
+        <button id="btn-fullscreen" type="button" aria-label="Toggle fullscreen">&#x26F6;</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
