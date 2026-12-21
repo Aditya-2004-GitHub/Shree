@@ -236,6 +236,7 @@ def main() -> None:
         print(f"No readable photos found in: {PHOTOS_DIR}")
         sys.exit(1)
 
+    random.shuffle(photos)
     frames = group_photos_into_frames(photos)
     print(f"Loaded {len(photos)} photo(s) into {len(frames)} frame(s).")
 
